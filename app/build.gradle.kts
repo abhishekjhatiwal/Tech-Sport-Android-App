@@ -51,7 +51,7 @@ android {
         compose = true
     }
     composeOptions {
-        kotlinCompilerExtensionVersion = "1.5.11"
+        kotlinCompilerExtensionVersion = "1.5.13"
     }
 
     packaging {
@@ -82,6 +82,7 @@ dependencies {
     implementation(libs.androidx.activity.compose)
     implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.8.3")
     implementation("androidx.lifecycle:lifecycle-runtime-compose:2.8.3")
+    implementation(libs.androidx.lifecycle.viewmodel.compose)
 
     // --- COMPOSE ---
     // Using a BOM version compatible with Android Gradle Plugin 8.4.0
@@ -97,9 +98,10 @@ dependencies {
     implementation("androidx.compose.material:material-icons-extended") // BOM handles version
 
     // --- HILT - DEPENDENCY INJECTION ---
-    implementation("com.google.dagger:hilt-android:2.51.1")
-    kapt("com.google.dagger:hilt-compiler:2.51.1")
-    implementation("androidx.hilt:hilt-navigation-compose:1.2.0")
+    implementation("com.google.dagger:hilt-android:2.57.2")
+    kapt("com.google.dagger:hilt-compiler:2.57.2")
+//    implementation("androidx.hilt:hilt-navigation-compose:1.3.0")
+    implementation("androidx.hilt:hilt-navigation-compose:1.3.0")
 
     // --- COROUTINES ---
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.8.1")

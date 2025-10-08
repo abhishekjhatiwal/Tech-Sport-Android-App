@@ -13,14 +13,20 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
-import com.example.techsportapp.SkillsUiState
 import com.example.techsportapp.SkillsViewModel
+import com.example.techsportapp.data.SkillsUiState
 import com.example.techsportapp.ui.theme.TextPrimary
 import com.example.techsportapp.ui.theme.TextSecondary
 
 /**
  * Main Home Screen - Displays skills grouped by level
  */
+
+/**
+ * Main Home Screen - Displays skills grouped by level
+
+ */
+
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun SkillsHomeScreen(
@@ -38,34 +44,20 @@ fun SkillsHomeScreen(
             )
         }
     ) { paddingValues ->
-        when (val state = uiState) {
-            is SkillsUiState.Loading -> {
-                LoadingContent(modifier = Modifier.padding(paddingValues))
-            }
-
-            is SkillsUiState.Success -> {
-                SuccessContent(
-                    state = state,
-                    viewModel = viewModel,
-                    modifier = Modifier.padding(paddingValues)
-                )
-            }
-
-            is SkillsUiState.Error -> {
-                ErrorContent(
-                    message = state.message,
-                    onRetry = { viewModel.onRefresh() },
-                    modifier = Modifier.padding(paddingValues)
-                )
+        Box(modifier = Modifier.padding(paddingValues)) {
+            when (val state = uiState) {
+                is SkillsUiState.Loading -> LoadingContent()
+                is SkillsUiState.Success -> SuccessContent(state, viewModel)
+                is SkillsUiState.Error -> ErrorContent(state.message) { viewModel.onRefresh() }
             }
         }
     }
 }
 
 @Composable
-private fun LoadingContent(modifier: Modifier = Modifier) {
+private fun LoadingContent() {
     Box(
-        modifier = modifier.fillMaxSize(),
+        modifier = Modifier.fillMaxSize(),
         contentAlignment = Alignment.Center
     ) {
         Column(
@@ -73,53 +65,26 @@ private fun LoadingContent(modifier: Modifier = Modifier) {
             verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
             CircularProgressIndicator()
-            Text(
-                text = "Loading skills...",
-                style = MaterialTheme.typography.bodyLarge
-            )
+            Text("Loading skills...", style = MaterialTheme.typography.bodyLarge)
         }
     }
 }
 
 @Composable
-private fun SuccessContent(
-    state: SkillsUiState.Success,
-    viewModel: SkillsViewModel,
-    modifier: Modifier = Modifier
-) {
-    Column(
-        modifier = modifier.fillMaxSize()
-    ) {
-        // Header
-        Column(
-            modifier = Modifier.padding(20.dp)
-        ) {
-            Text(
-                text = "Skills Training",
-                fontSize = 32.sp,
-                fontWeight = FontWeight.Bold,
-                color = TextPrimary
-            )
+private fun SuccessContent(state: SkillsUiState.Success, viewModel: SkillsViewModel) {
+    Column(modifier = Modifier.fillMaxSize()) {
+        Column(modifier = Modifier.padding(20.dp)) {
+            Text("Skills Training", fontSize = 32.sp, fontWeight = FontWeight.Bold, color = TextPrimary)
             Spacer(modifier = Modifier.height(8.dp))
-            Text(
-                text = "Master your abilities level by level",
-                fontSize = 16.sp,
-                color = TextSecondary
-            )
+            Text("Master your abilities level by level", fontSize = 16.sp, color = TextSecondary)
         }
 
-        // Skills grouped by level
-        LazyColumn(
-            modifier = Modifier.fillMaxSize(),
-            contentPadding = PaddingValues(bottom = 20.dp)
-        ) {
+        LazyColumn(contentPadding = PaddingValues(bottom = 20.dp)) {
             items(state.groupedSkills.entries.toList()) { (level, skills) ->
                 SkillLevelSection(
                     level = level,
                     skills = skills,
-                    onSkillClick = { skill ->
-                        viewModel.onSkillClick(skill)
-                    }
+                    onSkillClick = { skill -> viewModel.onSkillClick(skill) }
                 )
             }
         }
@@ -127,13 +92,9 @@ private fun SuccessContent(
 }
 
 @Composable
-private fun ErrorContent(
-    message: String,
-    onRetry: () -> Unit,
-    modifier: Modifier = Modifier
-) {
+private fun ErrorContent(message: String, onRetry: () -> Unit) {
     Box(
-        modifier = modifier.fillMaxSize(),
+        modifier = Modifier.fillMaxSize(),
         contentAlignment = Alignment.Center
     ) {
         Column(
@@ -141,22 +102,9 @@ private fun ErrorContent(
             verticalArrangement = Arrangement.spacedBy(16.dp),
             modifier = Modifier.padding(32.dp)
         ) {
-            Text(
-                text = "Oops! Something went wrong",
-                style = MaterialTheme.typography.headlineSmall,
-                fontWeight = FontWeight.Bold
-            )
-            Text(
-                text = message,
-                style = MaterialTheme.typography.bodyMedium,
-                color = TextSecondary
-            )
-            Button(
-                onClick = onRetry,
-                modifier = Modifier.padding(top = 8.dp)
-            ) {
-                Text("Retry")
-            }
+            Text("Oops! Something went wrong", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
+            Text(message, style = MaterialTheme.typography.bodyMedium, color = TextSecondary)
+            Button(onClick = onRetry, modifier = Modifier.padding(top = 8.dp)) { Text("Retry") }
         }
     }
 }
