@@ -96,6 +96,8 @@ dependencies {
     implementation(libs.androidx.compose.ui.tooling.preview)
     implementation(libs.androidx.compose.material3)
     implementation("androidx.compose.material:material-icons-extended") // BOM handles version
+    implementation("androidx.compose.material3:material3:1.4.0") // or latest stable
+    implementation("androidx.compose.foundation:foundation:1.9.3") // or latest stable
 
     // --- HILT - DEPENDENCY INJECTION ---
     implementation("com.google.dagger:hilt-android:2.57.2")

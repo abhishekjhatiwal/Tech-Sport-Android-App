@@ -1,17 +1,21 @@
 package com.example.techsportapp.screen
 
+import androidx.compose.foundation.LocalIndication
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.TrendingUp
 import androidx.compose.material.icons.filled.EmojiEvents
 import androidx.compose.material.icons.filled.PlayCircleOutline
-import androidx.compose.material.icons.filled.TrendingUp
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -119,6 +123,41 @@ fun SkillLevelSection(
     }
 }
 
+/** Skill Card Composable */
+@Composable
+fun SkillCard(
+    skill: Skill,
+    levelColor: Color,
+    onClick: () -> Unit
+) {
+//    val interactionSource = rememberRippleInteractionSource()
+    val interactionSource = remember { MutableInteractionSource() }
+
+    Box(
+        modifier = Modifier
+            .size(140.dp, 180.dp)
+            .background(
+                color = levelColor.copy(alpha = 0.1f),
+                shape = RoundedCornerShape(12.dp)
+            )
+            .clickable(
+                interactionSource = interactionSource,
+                indication = LocalIndication.current,
+                onClick = onClick
+            )
+            .padding(12.dp),
+        contentAlignment = Alignment.Center
+    ) {
+        Text(
+            text = skill.name,
+            fontSize = 16.sp,
+            fontWeight = FontWeight.Bold,
+            color = levelColor
+        )
+    }
+}
+
+/** Returns color for each skill level */
 @Composable
 private fun getLevelColor(level: SkillLevel): Color {
     return when (level) {
@@ -128,11 +167,12 @@ private fun getLevelColor(level: SkillLevel): Color {
     }
 }
 
+/** Returns icon for each skill level */
 @Composable
 private fun getLevelIcon(level: SkillLevel): ImageVector {
     return when (level) {
         SkillLevel.BASIC -> Icons.Default.PlayCircleOutline
-        SkillLevel.INTERMEDIATE -> Icons.Default.TrendingUp
+        SkillLevel.INTERMEDIATE -> Icons.AutoMirrored.Filled.TrendingUp
         SkillLevel.ADVANCED -> Icons.Default.EmojiEvents
     }
 }
