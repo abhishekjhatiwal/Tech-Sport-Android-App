@@ -20,10 +20,6 @@ import com.example.techsportapp.ui.theme.TextSecondary
 
 /**
  * Main Home Screen - Displays skills grouped by level
- */
-
-/**
- * Main Home Screen - Displays skills grouped by level
 
  */
 
@@ -74,7 +70,12 @@ private fun LoadingContent() {
 private fun SuccessContent(state: SkillsUiState.Success, viewModel: SkillsViewModel) {
     Column(modifier = Modifier.fillMaxSize()) {
         Column(modifier = Modifier.padding(20.dp)) {
-            Text("Skills Training", fontSize = 32.sp, fontWeight = FontWeight.Bold, color = TextPrimary)
+            Text(
+                "Skills Training",
+                fontSize = 32.sp,
+                fontWeight = FontWeight.Bold,
+                color = TextPrimary
+            )
             Spacer(modifier = Modifier.height(8.dp))
             Text("Master your abilities level by level", fontSize = 16.sp, color = TextSecondary)
         }
@@ -102,7 +103,11 @@ private fun ErrorContent(message: String, onRetry: () -> Unit) {
             verticalArrangement = Arrangement.spacedBy(16.dp),
             modifier = Modifier.padding(32.dp)
         ) {
-            Text("Oops! Something went wrong", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
+            Text(
+                "Oops! Something went wrong",
+                style = MaterialTheme.typography.headlineSmall,
+                fontWeight = FontWeight.Bold
+            )
             Text(message, style = MaterialTheme.typography.bodyMedium, color = TextSecondary)
             Button(onClick = onRetry, modifier = Modifier.padding(top = 8.dp)) { Text("Retry") }
         }

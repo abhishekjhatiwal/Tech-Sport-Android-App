@@ -9,11 +9,6 @@ import javax.inject.Inject
 import kotlin.comparisons.compareBy
 import com.example.techsportapp.util.Result
 
-/**
- * Use Case - Business logic for fetching and grouping skills
- * Single Responsibility: Get skills grouped by level
- */
-
 
 /**
  * Use Case - Business logic for fetching and grouping skills.

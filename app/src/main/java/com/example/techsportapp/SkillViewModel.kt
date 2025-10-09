@@ -67,10 +67,6 @@ class SkillsViewModel @Inject constructor(
     }
 }
 
-/**
- * UI State sealed class
- * Represents all possible UI states
- */
 
 
 

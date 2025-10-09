@@ -94,54 +94,6 @@ class SkillRepositoryImpl @Inject constructor(
 
 
 
-/*
-package com.example.techsportapp.repository
-
-import com.example.techsportapp.data.LocalDataSource
-import com.example.techsportapp.model.Skill
-import com.example.techsportapp.util.Result
-import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.flow
-import javax.inject.Inject
-import javax.inject.Singleton
-
-@Singleton
-class SkillRepositoryImpl @Inject constructor(
-    private val localDataSource: LocalDataSource
-) : SkillRepository {
-
-    override suspend fun getSkills(): Result<List<Skill>> {
-        return try {
-            val skills = localDataSource.getSkills().map { it.toDomainModel() }
-            Result.Success(skills)
-        } catch (e: Exception) {
-            Result.Error(e)
-        }
-    }
-
-    override fun getSkillsStream(): Flow<Result<List<Skill>>> = flow {
-        emit(getSkills())
-    }
-
-    override suspend fun getSkillById(id: String): Result<Skill> {
-        return try {
-            val skills = localDataSource.getSkills().map { it.toDomainModel() }
-            val skill = skills.find { it.name.equals(id, ignoreCase = true) }
-            if (skill != null) Result.Success(skill)
-            else Result.Error(Exception("Skill not found"))
-        } catch (e: Exception) {
-            Result.Error(e)
-        }
-    }
-
-    override suspend fun refreshSkills(): Result<Unit> {
-        return Result.Success(Unit)
-    }
-}
-
- */
-
-
 
 
 
