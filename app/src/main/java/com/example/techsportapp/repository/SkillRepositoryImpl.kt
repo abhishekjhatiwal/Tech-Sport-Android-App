@@ -1,6 +1,7 @@
 package com.example.techsportapp.repository
 
 import com.example.techsportapp.data.LocalDataSource
+import com.example.techsportapp.data.SkillsApi
 import com.example.techsportapp.dto.toDomain
 import com.example.techsportapp.model.Skill
 import kotlinx.coroutines.flow.Flow
@@ -14,6 +15,148 @@ import com.example.techsportapp.util.Result
  * Coordinates data from multiple sources (API, Local DB, Cache)
  */
 
+
+@Singleton
+class SkillRepositoryImpl @Inject constructor(
+    private val localDataSource: LocalDataSource,
+    private val api: SkillsApi,  // Now using API
+) : SkillRepository {
+
+    private var cachedSkills: List<Skill>? = null
+
+    override suspend fun getSkills(): Result<List<Skill>> {
+        return try {
+            // Return cached data if available
+            cachedSkills?.let {
+                return Result.Success(it)
+            }
+
+            // Try to fetch from API first
+            try {
+                val response = api.getSkills()
+                val skills = response.record.toDomain()
+
+                // Cache the results
+                cachedSkills = skills
+
+                return Result.Success(skills)
+            } catch (apiException: Exception) {
+                // If API fails, fall back to local data
+                println("API failed, using local data: ${apiException.message}")
+                val skillDtos = localDataSource.getSkills()
+                val skills = skillDtos.toDomain()
+                cachedSkills = skills
+                Result.Success(skills)
+            }
+        } catch (e: Exception) {
+            Result.Error(e)
+        }
+    }
+
+    override fun getSkillsStream(): Flow<Result<List<Skill>>> = flow {
+        emit(Result.Loading)
+
+        try {
+            // Check cache first
+            cachedSkills?.let {
+                emit(Result.Success(it))
+                return@flow
+            }
+
+            // Try API first
+            try {
+                val response = api.getSkills()
+                val skills = response.record.toDomain()
+
+                // Update cache
+                cachedSkills = skills
+
+                emit(Result.Success(skills))
+            } catch (apiException: Exception) {
+                // Fallback to local data
+                println("API failed, using local data: ${apiException.message}")
+                val skillDtos = localDataSource.getSkills()
+                val skills = skillDtos.toDomain()
+                cachedSkills = skills
+                emit(Result.Success(skills))
+            }
+        } catch (e: Exception) {
+            emit(Result.Error(e))
+        }
+    }
+
+    override suspend fun getSkillById(id: String): Result<Skill> {
+        return try {
+            val skills = when (val result = getSkills()) {
+                is Result.Success -> result.data
+                is Result.Error -> return Result.Error(result.exception)
+                is Result.Loading -> return Result.Loading
+            }
+
+            val skill = skills.find { it.id == id }
+                ?: return Result.Error(Exception("Skill not found"))
+
+            Result.Success(skill)
+        } catch (e: Exception) {
+            Result.Error(e)
+        }
+    }
+
+    override suspend fun refreshSkills(): Result<Unit> {
+        return try {
+            // Clear cache to force refresh
+            cachedSkills = null
+
+            // Fetch fresh data
+            val result = getSkills()
+
+            when (result) {
+                is Result.Success -> Result.Success(Unit)
+                is Result.Error -> result
+                is Result.Loading -> Result.Loading
+            }
+        } catch (e: Exception) {
+            Result.Error(e)
+        }
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/*
 
 @Singleton
 class SkillRepositoryImpl @Inject constructor(
@@ -93,131 +236,5 @@ class SkillRepositoryImpl @Inject constructor(
 }
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-/*
-@Singleton
-class SkillRepositoryImpl @Inject constructor(
-    private val localDataSource: LocalDataSource,
-    // private val api: SkillsApi, // Uncomment when API is ready
-) : SkillRepository {
-
-    private var cachedSkills: List<Skill>? = null
-
-    override suspend fun getSkills(): Result<List<Skill>> {
-        return try {
-            // Return cached data if available
-            cachedSkills?.let {
-                return Result.Success(it)
-            }
-
-            // Fetch from local data source (or API)
-            val skillDtos = localDataSource.getSkills()
-            val skills = skillDtos.toDomain()
-
-            // Cache the results
-            cachedSkills = skills
-
-            Result.Success(skills)
-        } catch (e: Exception) {
-            Result.Error(e)
-        }
-    }
-
-    override fun getSkillsStream(): Flow<Result<List<Skill>>> = flow {
-        emit(Result.Loading)
-
-        try {
-            // Check cache first
-            cachedSkills?.let {
-                emit(Result.Success(it))
-                return@flow
-            }
-
-            // Fetch from data source
-            val skillDtos = localDataSource.getSkills()
-            val skills = skillDtos.toDomain()
-
-            // Update cache
-            cachedSkills = skills
-
-            emit(Result.Success(skills))
-        } catch (e: Exception) {
-            emit(Result.Error(e))
-        }
-    }
-
-    override suspend fun getSkillById(id: String): Result<Skill> {
-        return try {
-            val skills = when (val result = getSkills()) {
-                is Result.Success -> result.data
-                is Result.Error -> return Result.Error(result.exception)
-                is Result.Loading -> return Result.Loading
-            }
-
-            val skill = skills.find { it.id == id }
-                ?: return Result.Error(Exception("Skill not found"))
-
-            Result.Success(skill)
-        } catch (e: Exception) {
-            Result.Error(e)
-        }
-    }
-
-    override suspend fun refreshSkills(): Result<Unit> {
-        return try {
-            // Clear cache to force refresh
-            cachedSkills = null
-
-            // Fetch fresh data
-            val result = getSkills()
-
-            when (result) {
-                is Result.Success -> Result.Success(Unit)
-                is Result.Error -> result
-                is Result.Loading -> Result.Loading
-            }
-        } catch (e: Exception) {
-            Result.Error(e)
-        }
-    }
-}
 
  */
