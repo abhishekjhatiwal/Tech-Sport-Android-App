@@ -6,6 +6,7 @@ import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.TrendingUp
 import androidx.compose.material.icons.filled.EmojiEvents
 import androidx.compose.material.icons.filled.PlayCircleOutline
 import androidx.compose.material3.Icon
@@ -23,7 +24,6 @@ import com.example.techsportapp.model.SkillLevel
 import com.example.techsportapp.ui.theme.AdvancedColor
 import com.example.techsportapp.ui.theme.BasicColor
 import com.example.techsportapp.ui.theme.IntermediateColor
-import androidx.compose.material.icons.filled.TrendingUp
 
 /**
  * Skill Level Section Component
@@ -133,7 +133,7 @@ private fun getLevelColor(level: SkillLevel): Color {
 private fun getLevelIcon(level: SkillLevel): ImageVector {
     return when (level) {
         SkillLevel.BASIC -> Icons.Default.PlayCircleOutline
-        SkillLevel.INTERMEDIATE -> Icons.Default.TrendingUp
+        SkillLevel.INTERMEDIATE -> Icons.AutoMirrored.Filled.TrendingUp
         SkillLevel.ADVANCED -> Icons.Default.EmojiEvents
     }
 }
