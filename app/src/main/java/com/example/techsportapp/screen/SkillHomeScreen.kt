@@ -20,7 +20,6 @@ import com.example.techsportapp.ui.theme.TextSecondary
 
 /**
  * Main Home Screen - Displays skills grouped by level
-
  */
 
 @OptIn(ExperimentalMaterial3Api::class)
