@@ -31,20 +31,3 @@ class MainActivity : ComponentActivity() {
     }
 }
 
-//class MainActivity : ComponentActivity() {
-//    private val skillsViewModel: SkillsViewModel by viewModels()
-//    override fun onCreate(savedInstanceState: Bundle?) {
-//        super.onCreate(savedInstanceState)
-//        enableEdgeToEdge()
-//        setContent {
-//            TechSportAppTheme {
-//                Surface(
-//                    modifier = Modifier.fillMaxSize(),
-//                    color = MaterialTheme.colorScheme.background
-//                ) {
-//                    SkillsHomeScreen()
-//                }
-//            }
-//        }
-//    }
-//}
