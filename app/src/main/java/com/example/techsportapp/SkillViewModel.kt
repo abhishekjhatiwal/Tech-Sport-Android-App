@@ -2,24 +2,30 @@ package com.example.techsportapp
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.example.techsportapp.data.SkillsUiState
+import com.example.techsportapp.util.Result
 import com.example.techsportapp.model.Skill
+import com.example.techsportapp.model.SkillLevel
 import com.example.techsportapp.usecase.GetSkillsUseCase
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import javax.inject.Inject
-import kotlinx.coroutines.Job
-import com.example.techsportapp.util.Result
+
+/**
+ * UI State sealed class - MUST BE DEFINED BEFORE ViewModel
+ */
+sealed class SkillsUiState {
+    data object Loading : SkillsUiState()
+    data class Success(val groupedSkills: Map<SkillLevel, List<Skill>>) : SkillsUiState()
+    data class Error(val message: String) : SkillsUiState()
+}
 
 /**
  * ViewModel - Presentation layer
- * Manages UI state and business logic
  */
-
-
 @HiltViewModel
 class SkillsViewModel @Inject constructor(
     private val getSkillsUseCase: GetSkillsUseCase
@@ -28,19 +34,15 @@ class SkillsViewModel @Inject constructor(
     private val _uiState = MutableStateFlow<SkillsUiState>(SkillsUiState.Loading)
     val uiState: StateFlow<SkillsUiState> = _uiState.asStateFlow()
 
-    // 1. Hold a reference to the collection job
     private var skillsJob: Job? = null
 
     init {
         loadSkills()
     }
 
-    // 2. Modify loadSkills to be cancellable
     private fun loadSkills() {
-        // Cancel any existing job to avoid multiple collectors
         skillsJob?.cancel()
 
-        // Start a new job and hold its reference
         skillsJob = viewModelScope.launch {
             getSkillsUseCase().collect { result ->
                 _uiState.value = when (result) {
@@ -56,13 +58,11 @@ class SkillsViewModel @Inject constructor(
 
     fun onSkillClick(skill: Skill) {
         viewModelScope.launch {
-            // Add navigation logic here
+            println("Skill clicked: ${skill.name}")
         }
     }
 
-    // 3. Simplify onRefresh to just call the new loadSkills
     fun onRefresh() {
-        // The refresh logic is now self-contained in loadSkills()
         loadSkills()
     }
 }
