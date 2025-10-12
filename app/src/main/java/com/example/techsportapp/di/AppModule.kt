@@ -1,10 +1,7 @@
 package com.example.techsportapp.di
 
 import com.example.techsportapp.data.SkillsApi
-import com.example.techsportapp.repository.SkillRepository
-import com.example.techsportapp.repository.SkillRepositoryImpl
 import com.jakewharton.retrofit2.converter.kotlinx.serialization.asConverterFactory
-import dagger.Binds
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
@@ -16,21 +13,6 @@ import okhttp3.logging.HttpLoggingInterceptor
 import retrofit2.Retrofit
 import java.util.concurrent.TimeUnit
 import javax.inject.Singleton
-
-
-/**
- * Repository Binding Module
- */
-@Module
-@InstallIn(SingletonComponent::class)
-abstract class AppModule {
-
-    @Binds
-    @Singleton
-    abstract fun bindSkillRepository(
-        repositoryImpl: SkillRepositoryImpl
-    ): SkillRepository
-}
 
 /**
  * Network Module - Provides Retrofit and API instance
@@ -85,45 +67,3 @@ object NetworkModule {
         return retrofit.create(SkillsApi::class.java)
     }
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-/*
-import com.example.techsportapp.repository.SkillRepository
-import com.example.techsportapp.repository.SkillRepositoryImpl
-import dagger.Binds
-import dagger.Module
-import dagger.hilt.InstallIn
-import dagger.hilt.components.SingletonComponent
-import javax.inject.Singleton
-
-/**
- * Dependency Injection Module
- * Provides dependencies throughout the app
- *
- * This version uses local data only (no API calls)
- */
-@Module
-@InstallIn(SingletonComponent::class)
-abstract class AppModule {
-
-    @Binds
-    @Singleton
-    abstract fun bindSkillRepository(
-        repositoryImpl: SkillRepositoryImpl
-    ): SkillRepository
-}
-
- */

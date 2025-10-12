@@ -21,7 +21,6 @@ import com.example.techsportapp.ui.theme.TextSecondary
 /**
  * Main Home Screen - Displays skills grouped by level
  */
-
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun SkillsHomeScreen(
@@ -41,9 +40,16 @@ fun SkillsHomeScreen(
     ) { paddingValues ->
         Box(modifier = Modifier.padding(paddingValues)) {
             when (val state = uiState) {
-                is SkillsUiState.Loading -> LoadingContent()
-                is SkillsUiState.Success -> SuccessContent(state, viewModel)
-                is SkillsUiState.Error -> ErrorContent(state.message) { viewModel.onRefresh() }
+                is SkillsUiState.Loading -> {
+                    LoadingContent()
+                }
+                is SkillsUiState.Success -> {
+                    SuccessContent(state, viewModel)
+                }
+                is SkillsUiState.Error -> {
+                    ErrorContent(state.message) { viewModel.onRefresh() }
+                }
+                else -> TODO()
             }
         }
     }
@@ -60,26 +66,41 @@ private fun LoadingContent() {
             verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
             CircularProgressIndicator()
-            Text("Loading skills...", style = MaterialTheme.typography.bodyLarge)
+            Text(
+                text = "Loading skills...",
+                style = MaterialTheme.typography.bodyLarge
+            )
         }
     }
 }
 
 @Composable
-private fun SuccessContent(state: SkillsUiState.Success, viewModel: SkillsViewModel) {
+private fun SuccessContent(
+    state: SkillsUiState.Success,
+    viewModel: SkillsViewModel
+) {
     Column(modifier = Modifier.fillMaxSize()) {
+        // Header
         Column(modifier = Modifier.padding(20.dp)) {
             Text(
-                "Skills Training",
+                text = "Skills Training",
                 fontSize = 32.sp,
                 fontWeight = FontWeight.Bold,
                 color = TextPrimary
             )
             Spacer(modifier = Modifier.height(8.dp))
-            Text("Master your abilities level by level", fontSize = 16.sp, color = TextSecondary)
+            Text(
+                text = "Master your abilities level by level",
+                fontSize = 16.sp,
+                color = TextSecondary
+            )
         }
 
-        LazyColumn(contentPadding = PaddingValues(bottom = 20.dp)) {
+        // Skills List
+        LazyColumn(
+            modifier = Modifier.fillMaxSize(),
+            contentPadding = PaddingValues(bottom = 20.dp)
+        ) {
             items(state.groupedSkills.entries.toList()) { (level, skills) ->
                 SkillLevelSection(
                     level = level,
@@ -92,7 +113,10 @@ private fun SuccessContent(state: SkillsUiState.Success, viewModel: SkillsViewMo
 }
 
 @Composable
-private fun ErrorContent(message: String, onRetry: () -> Unit) {
+private fun ErrorContent(
+    message: String,
+    onRetry: () -> Unit
+) {
     Box(
         modifier = Modifier.fillMaxSize(),
         contentAlignment = Alignment.Center
@@ -103,12 +127,21 @@ private fun ErrorContent(message: String, onRetry: () -> Unit) {
             modifier = Modifier.padding(32.dp)
         ) {
             Text(
-                "Oops! Something went wrong",
+                text = "Oops! Something went wrong",
                 style = MaterialTheme.typography.headlineSmall,
                 fontWeight = FontWeight.Bold
             )
-            Text(message, style = MaterialTheme.typography.bodyMedium, color = TextSecondary)
-            Button(onClick = onRetry, modifier = Modifier.padding(top = 8.dp)) { Text("Retry") }
+            Text(
+                text = message,
+                style = MaterialTheme.typography.bodyMedium,
+                color = TextSecondary
+            )
+            Button(
+                onClick = onRetry,
+                modifier = Modifier.padding(top = 8.dp)
+            ) {
+                Text("Retry")
+            }
         }
     }
 }
