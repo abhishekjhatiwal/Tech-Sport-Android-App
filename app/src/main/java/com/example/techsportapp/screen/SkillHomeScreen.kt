@@ -49,7 +49,6 @@ fun SkillsHomeScreen(
                 is SkillsUiState.Error -> {
                     ErrorContent(state.message) { viewModel.onRefresh() }
                 }
-                else -> TODO()
             }
         }
     }

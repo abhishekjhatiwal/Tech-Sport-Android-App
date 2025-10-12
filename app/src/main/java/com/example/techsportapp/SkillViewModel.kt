@@ -2,9 +2,9 @@ package com.example.techsportapp
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.example.techsportapp.data.SkillsUiState
 import com.example.techsportapp.util.Result
 import com.example.techsportapp.model.Skill
-import com.example.techsportapp.model.SkillLevel
 import com.example.techsportapp.usecase.GetSkillsUseCase
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Job
@@ -13,15 +13,6 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import javax.inject.Inject
-
-/**
- * UI State sealed class - MUST BE DEFINED BEFORE ViewModel
- */
-sealed class SkillsUiState {
-    data object Loading : SkillsUiState()
-    data class Success(val groupedSkills: Map<SkillLevel, List<Skill>>) : SkillsUiState()
-    data class Error(val message: String) : SkillsUiState()
-}
 
 /**
  * ViewModel - Presentation layer
